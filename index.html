@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FeNgkAIY 的个人博客</title>
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:   #4f6ef7;
+      --primary-dark: #3a56d4;
+      --bg:        #f5f7ff;
+      --surface:   #ffffff;
+      --text:      #1e2130;
+      --muted:     #6b7280;
+      --border:    #e5e7eb;
+      --radius:    12px;
+      --shadow:    0 4px 20px rgba(79,110,247,.08);
+    }
+
+    body {
+      font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { color: var(--primary-dark); text-decoration: underline; }
+
+    /* ── Header / Hero ── */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #7c3aed 100%);
+      color: #fff;
+      padding: 3.5rem 1.5rem 4rem;
+      text-align: center;
+    }
+
+    header .avatar {
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,.6);
+      margin-bottom: 1.2rem;
+      object-fit: cover;
+      background: rgba(255,255,255,.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    header h1 { font-size: 2rem; font-weight: 700; }
+    header p  { margin-top: .5rem; opacity: .88; font-size: 1.05rem; }
+
+    .social-links { margin-top: 1.2rem; display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+    .social-links a {
+      background: rgba(255,255,255,.15);
+      color: #fff;
+      padding: .35rem .9rem;
+      border-radius: 20px;
+      font-size: .88rem;
+      border: 1px solid rgba(255,255,255,.3);
+      transition: background .2s;
+    }
+    .social-links a:hover { background: rgba(255,255,255,.3); text-decoration: none; }
+
+    /* ── Nav ── */
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+    }
+
+    nav ul {
+      max-width: 900px; margin: 0 auto;
+      display: flex; gap: 0; list-style: none;
+      padding: 0 1rem;
+    }
+
+    nav ul li a {
+      display: block;
+      padding: .85rem 1.1rem;
+      font-size: .95rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 3px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 700px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    /* ── Section titles ── */
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1.2rem;
+      padding-bottom: .5rem;
+      border-bottom: 2px solid var(--primary);
+      display: inline-block;
+    }
+
+    /* ── Post cards ── */
+    .posts { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .post-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.6rem;
+      transition: transform .2s, box-shadow .2s;
+      border: 1px solid var(--border);
+    }
+
+    .post-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(79,110,247,.14);
+    }
+
+    .post-card .tag {
+      display: inline-block;
+      background: #eff2ff;
+      color: var(--primary);
+      font-size: .75rem;
+      font-weight: 600;
+      padding: .2rem .6rem;
+      border-radius: 4px;
+      margin-bottom: .65rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .post-card h2 { font-size: 1.15rem; margin-bottom: .4rem; }
+    .post-card h2 a { color: var(--text); }
+    .post-card h2 a:hover { color: var(--primary); text-decoration: none; }
+
+    .post-card .meta {
+      font-size: .83rem;
+      color: var(--muted);
+      margin-bottom: .7rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+
+    .post-card p { color: var(--muted); font-size: .95rem; }
+
+    .read-more {
+      display: inline-block;
+      margin-top: .9rem;
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .read-more:hover { text-decoration: underline; }
+
+    /* ── Sidebar ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .widget {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+    }
+
+    .widget h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text);
+      display: flex; align-items: center; gap: .4rem;
+    }
+
+    /* About widget */
+    .widget .about-text { font-size: .9rem; color: var(--muted); }
+
+    /* Category list */
+    .category-list { list-style: none; }
+    .category-list li {
+      display: flex; justify-content: space-between;
+      padding: .4rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .9rem;
+    }
+    .category-list li:last-child { border-bottom: none; }
+    .category-list .count {
+      background: #eff2ff; color: var(--primary);
+      border-radius: 10px; padding: .05rem .5rem;
+      font-size: .78rem; font-weight: 600;
+    }
+
+    /* Tag cloud */
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .tag-cloud a {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: .25rem .65rem;
+      border-radius: 20px;
+      font-size: .82rem;
+      transition: all .2s;
+    }
+    .tag-cloud a:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: .85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Hero header ── -->
+  <header>
+    <div class="avatar" aria-hidden="true">🧑‍💻</div>
+    <h1>FeNgkAIY 的个人博客</h1>
+    <p>记录技术探索、学习笔记与生活感悟</p>
+    <div class="social-links">
+      <a href="https://github.com/FeNgkAIY" target="_blank" rel="noopener">🐙 GitHub</a>
+      <a href="mailto:fengkaiy@example.com">✉️ 邮箱</a>
+    </div>
+  </header>
+
+  <!-- ── Navigation ── -->
+  <nav aria-label="主导航">
+    <ul>
+      <li><a href="#" class="active">首页</a></li>
+      <li><a href="#">文章</a></li>
+      <li><a href="#">项目</a></li>
+      <li><a href="#">关于我</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Main content ── -->
+  <div class="container">
+
+    <!-- Posts feed -->
+    <main>
+      <div class="section-title">最新文章</div>
+      <div class="posts">
+
+        <article class="post-card">
+          <span class="tag">技术</span>
+          <h2><a href="#">深入理解 JavaScript 异步编程</a></h2>
+          <div class="meta">
+            <span>📅 2026-03-10</span>
+            <span>⏱ 8 分钟阅读</span>
+          </div>
+          <p>从回调地狱到 Promise、再到 async/await，本文梳理了 JavaScript 异步模型的演进历程，并分享了实际项目中的最佳实践。</p>
+          <a href="#" class="read-more">继续阅读 →</a>
+        </article>
+
+        <article class="post-card">
+          <span class="tag">工具</span>
+          <h2><a href="#">我的开发环境配置指南</a></h2>
+          <div class="meta">
+            <span>📅 2026-02-28</span>
+            <span>⏱ 5 分钟阅读</span>
+          </div>
+          <p>分享我在 macOS 和 Linux 上搭建高效开发环境的全套配置，包括终端美化、编辑器插件和常用快捷键。</p>
+          <a href="#" class="read-more">继续阅读 →</a>
+        </article>
+
+        <article class="post-card">
+          <span class="tag">学习</span>
+          <h2><a href="#">读书笔记：《代码整洁之道》</a></h2>
+          <div class="meta">
+            <span>📅 2026-02-14</span>
+            <span>⏱ 6 分钟阅读</span>
+          </div>
+          <p>Robert C. Martin 的经典之作对我影响深远。这篇笔记整理了书中关于命名、函数设计与注释的核心理念。</p>
+          <a href="#" class="read-more">继续阅读 →</a>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <div class="widget">
+        <h3>👤 关于博主</h3>
+        <p class="about-text">
+          你好！我是 FeNgkAIY，热爱开源与技术写作。
+          在这里我会分享编程心得、读书笔记以及各种折腾记录。
+        </p>
+      </div>
+
+      <div class="widget">
+        <h3>📂 文章分类</h3>
+        <ul class="category-list">
+          <li><a href="#">技术笔记</a> <span class="count">12</span></li>
+          <li><a href="#">开发工具</a> <span class="count">7</span></li>
+          <li><a href="#">读书感悟</a> <span class="count">5</span></li>
+          <li><a href="#">生活随笔</a> <span class="count">4</span></li>
+        </ul>
+      </div>
+
+      <div class="widget">
+        <h3>🏷️ 标签云</h3>
+        <div class="tag-cloud">
+          <a href="#">JavaScript</a>
+          <a href="#">Python</a>
+          <a href="#">Git</a>
+          <a href="#">Linux</a>
+          <a href="#">CSS</a>
+          <a href="#">读书</a>
+          <a href="#">效率</a>
+          <a href="#">开源</a>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <footer>
+    <p>© 2026 FeNgkAIY · 用 ❤️ 写代码</p>
+  </footer>
+
+</body>
+</html>
